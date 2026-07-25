@@ -8,8 +8,9 @@ yarn-error.log*
 .hvigor/
 **/build/
 **/.preview/
-**/build-profile.json5/
+**/build-profile.json5
 local.properties
+entry/src/main/ets/common/ApiClient.ets
 
 # ===== IDE =====
 .idea/
