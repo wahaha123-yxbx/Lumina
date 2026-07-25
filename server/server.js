@@ -47,7 +47,8 @@ function authMiddleware(req, res, next) {
 
 // --- 密码工具 ---
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
+let nodemailer = null;
+try { nodemailer = require('nodemailer'); } catch (e) { /* nodemailer 未安装，邮件功能不可用 */ }
 
 // ============ SMTP 邮箱配置（二选一） ============
 // 方式一：在此处直接填写（推荐）
@@ -144,6 +145,9 @@ app.post('/api/auth/send-code', async (req, res) => {
   const exists = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
   if (exists) return res.status(400).json({ code: 1, message: '该邮箱已注册' });
 
+  if (!nodemailer) {
+    return res.status(400).json({ code: 1, message: 'nodemailer 未安装，请执行 npm install nodemailer' });
+  }
   if (!smtpConfig.host || !smtpConfig.user || !smtpConfig.pass) {
     return res.status(400).json({ code: 1, message: 'SMTP 未配置，请先调用 POST /api/admin/smtp-config 设置' });
   }

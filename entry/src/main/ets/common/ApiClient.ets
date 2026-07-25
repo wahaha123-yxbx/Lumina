@@ -17,8 +17,7 @@ export class ApiResponse<T> {
 export class ApiClient {
   // 后端服务器地址
   // 本地开发：http://10.0.2.2:3000（模拟器）/ http://localhost:3000
-  // 线上服务器：https://lumina.hoshikaze.top
-  static readonly BASE_URL: string = 'https://lumina.hoshikaze.top'
+  static readonly BASE_URL: string = 'http://localhost:3000'
 
   // 认证 token（登录后设置）
   static authToken: string = ''

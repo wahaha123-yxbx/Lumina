@@ -8,6 +8,7 @@ yarn-error.log*
 .hvigor/
 **/build/
 **/.preview/
+**/build-profile.json5/
 local.properties
 
 # ===== IDE =====
