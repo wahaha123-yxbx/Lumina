@@ -1110,14 +1110,6 @@ app.post('/api/admin/seed-projects', (req, res) => {
 
 // --- 启动 ---
 
-// SMTP 运行时配置
-app.post('/api/admin/smtp-config', (req, res) => {
-  const { host, port, secure, user, pass, from } = req.body;
-  if (!host || !user || !pass) return res.status(400).json({ code: 1, message: 'host、user、pass 为必填' });
-  smtpConfig = { host, port: port || 465, secure: secure !== undefined ? secure : true, user, pass };
-  if (from) mailFrom = from;
-  res.json({ code: 0, message: 'SMTP 配置已保存（重启后失效）' });
-});
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log('🚀 Lumina SQLite API Server running at http://localhost:' + PORT);
