@@ -20,8 +20,11 @@ export struct PostCard {
     this.starDustCount = this.post.starDustCount
   }
 
-  toggleLike(): void {
+  async toggleLike(): Promise<void> {
     if (!CurrentUser.id) return
+    const previousLiked = this.isLiked
+    const previousLikeCount = this.likeCount
+
     if (this.isLiked) {
       this.isLiked = false
       this.likeCount--
@@ -29,8 +32,15 @@ export struct PostCard {
       this.isLiked = true
       this.likeCount++
     }
-    PostApi.toggleLike(this.post.id, CurrentUser.id)
-    AppStorage.setOrCreate('feedNeedsRefresh', true)
+
+    const result = await PostApi.toggleLike(this.post.id, CurrentUser.id)
+    if (result) {
+      this.isLiked = result.isLiked
+      this.likeCount = result.likeCount
+    } else {
+      this.isLiked = previousLiked
+      this.likeCount = previousLikeCount
+    }
   }
 
   quickReward(): void {

@@ -10,7 +10,6 @@ yarn-error.log*
 **/.preview/
 **/build-profile.json5
 local.properties
-entry/src/main/ets/common/ApiClient.ets
 
 # ===== IDE =====
 .idea/
@@ -35,3 +34,6 @@ venv/
 # ===== Misc =====
 *.log
 *.tmp
+
+#tests
+tests
